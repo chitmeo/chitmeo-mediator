@@ -318,18 +318,21 @@ This allows a **modular monolith architecture** where each module can contain it
 
 ---
 
-## Performance
+## Running Benchmarks
 
-ChitMeo.Mediator focuses on simplicity while maintaining excellent performance.
+Run all benchmarks from the repository root in Release mode:
 
-Example benchmark:
+```powershell
+dotnet run -c Release --project .\benchmarks\ChitMeo.Mediator.Benchmarks\ChitMeo.Mediator.Benchmarks.csproj -f net8.0 -- --artifacts .\BenchmarkDotNet.Artifacts\net8
 
-| Method            | Mean    |
-| ----------------- | ------- |
-| Direct call       | ~21 ns  |
-| ChitMeo.Mediator  | ~135 ns |
+dotnet run -c Release --project .\benchmarks\ChitMeo.Mediator.Benchmarks\ChitMeo.Mediator.Benchmarks.csproj -f net9.0 -- --artifacts .\BenchmarkDotNet.Artifacts\net9
 
-The overhead is minimal and suitable for most applications.
+dotnet run -c Release --project .\benchmarks\ChitMeo.Mediator.Benchmarks\ChitMeo.Mediator.Benchmarks.csproj -f net10.0 -- --artifacts .\BenchmarkDotNet.Artifacts\net10
+```
+
+BenchmarkDotNet writes its reports to BenchmarkDotNet.Artifacts/results.
+
+Run the command separately for each target framework you want to measure. The currently used BenchmarkDotNet version does not recognize net11.0; use net10.0 for benchmarks until BenchmarkDotNet is updated to support .NET 11.
 
 ---
 
